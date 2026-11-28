@@ -199,7 +199,7 @@ const drawer = $('.drawer');
 if (drawer) {
  const open = card => {
   const d = card.dataset;
-  $('#d-img', drawer).src = $('img', card).src;
+  $('#d-img', drawer).src = d.detailImage || $('img', card).currentSrc || $('img', card).src;
   $('#d-cat', drawer).textContent = d.cat;
   $('#d-title', drawer).textContent = $('.t', card).textContent;
   $('#d-desc', drawer).textContent = $('.d', card).textContent;
