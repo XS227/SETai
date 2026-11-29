@@ -27,3 +27,13 @@ body:has(.ipip) main{margin-left:0;max-width:1400px;margin-inline:auto;padding:2
 .ipip-sources a{color:#07686c;text-decoration:underline}
 @media(max-width:900px){.ipip-bankgrid{grid-template-columns:1fr}}
 @media(max-width:480px){.ipip-bank{flex-wrap:wrap}.ipip-state{margin-left:44px}.ipip-dirhead{flex-wrap:wrap}}
+
+/* Mapping and connectivity are deliberately independent statuses. */
+.ipip-bankmark{background:#e4f5e9;color:#166534}
+.ipip-status-stack{display:flex;flex:0 1 150px;min-width:0;flex-direction:column;align-items:flex-start;gap:6px}
+.ipip-mapped{display:inline-flex;align-items:center;background:#dcfce7;color:#166534;border:1px solid #bbebca;font-size:11px;font-weight:750;padding:4px 8px;border-radius:7px;white-space:nowrap}
+.ipip-state.is-pending,.ipip-state.is-blocked{white-space:normal;overflow-wrap:anywhere;font-size:11px;border-radius:7px;padding:5px 8px;line-height:1.4;margin:0}
+.ipip-state.is-pending{color:#854d0e;background:#fef3c7;border:1px solid #f2dfa0}
+.ipip-state.is-blocked{color:#991b1b;background:#fee2e2;border:1px solid #f5b9b9}
+.ipip-status-key{font-size:12px}
+@media(max-width:600px){.ipip-bank{flex-wrap:wrap}.ipip-status-stack{flex:1 0 calc(100% - 44px);margin-left:44px;flex-direction:row;align-items:center;flex-wrap:wrap}}
