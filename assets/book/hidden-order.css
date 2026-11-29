@@ -1,0 +1,77 @@
+/* 12.6 Hidden Order — scroll journey (shared by en/no/fa) */
+.ho-page main{background:#010101}
+.ho-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* hero */
+.ho-hero{position:relative;height:175svh;background:#010101}
+.ho-hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(244,122,42,.05),transparent 45%),#010101}
+.ho-hero-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 24px 80px;will-change:opacity,transform}
+.ho-hero-copy small{color:var(--orange);font-size:10px;letter-spacing:.22em}
+.ho-hero-copy h1{font:400 clamp(40px,6.4vw,96px)/.98 Newsreader,Georgia,serif;letter-spacing:-.04em;margin:26px auto 22px;max-width:1100px;text-shadow:0 0 40px #010101}
+.lang-fa .ho-hero-copy h1{font-family:Vazirmatn,sans-serif;letter-spacing:0;line-height:1.35}
+.ho-lead{font:400 clamp(18px,2.1vw,24px)/1.5 Newsreader,Georgia,serif;color:#d8d2c8;max-width:680px;margin:0}
+.lang-fa .ho-lead{font-family:Vazirmatn,sans-serif;line-height:1.9}
+.ho-formula{font-size:clamp(17px,2vw,24px);margin:22px 0 0;color:#fff}
+.ho-formula span[lang]{color:#9e9990;font-size:.7em;margin-inline-end:.6em}
+.ho-route{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:38px 0 0;padding:0;list-style:none}
+.ho-route a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:12px;letter-spacing:.06em;color:#e8e3da;text-decoration:none;background:rgba(0,0,0,.4);transition:border-color .3s,background .3s}
+.ho-route a:hover{border-color:var(--orange);background:rgba(244,122,42,.1)}
+.ho-route b{color:var(--orange);font-weight:500;margin-inline-end:6px}
+.ho-cue{margin-top:30px;color:#777;font-size:22px;text-decoration:none;animation:ho-cue 2.4s ease-in-out infinite}
+@keyframes ho-cue{50%{transform:translateY(8px);opacity:.5}}
+
+/* floating chapter nav */
+.ho-nav{position:fixed;z-index:40;left:50%;bottom:16px;display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(5,5,5,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transform:translate(-50%,160%);transition:transform .45s ease;overflow:hidden}
+.ho-nav.show{transform:translate(-50%,0)}
+.ho-nav a{font-size:11px;letter-spacing:.06em;padding:9px 14px;border-radius:999px;color:#9e9990;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s}
+.ho-nav a.on{background:#f5f2eb;color:#050505}
+.ho-nav i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;pointer-events:none}
+[dir=rtl] .ho-nav i{transform-origin:right}
+
+/* chapters: sticky canvas with reading cards scrolling over it */
+.ho-chapter{position:relative;background:#010101}
+.ho-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#010101}
+.ho-chapter[data-chapter=rumi] .ho-stage{background:radial-gradient(ellipse at 50% 80%,rgba(245,240,228,.035),transparent 55%),#010101}
+.ho-chapter[data-chapter=ai] .ho-stage{background:radial-gradient(circle at 50% 50%,rgba(244,122,42,.035),transparent 50%),#010101}
+.ho-steps{position:relative;z-index:2;margin-top:-100svh}
+.ho-step{min-height:100svh;display:flex;align-items:center;padding:96px clamp(20px,6vw,96px);box-sizing:border-box}
+.ho-card{width:min(500px,100%);box-sizing:border-box;padding:30px 30px 26px;background:rgba(3,3,3,.64);border:1px solid rgba(255,255,255,.08);border-radius:22px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ho-js .ho-card{opacity:.22;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.ho-js .ho-step.is-active .ho-card{opacity:1;transform:none}
+.ho-step--title .ho-card{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:0}
+.ho-kicker{display:block;font-size:10px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase;margin-bottom:18px}
+.ho-card h2{font:400 clamp(40px,5.2vw,72px)/.98 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:0 0 22px}
+.ho-card h3{font:400 clamp(26px,3vw,38px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0 0 18px}
+.ho-card p{font:400 17px/1.72 Inter,system-ui,sans-serif;color:#d8d2c8;margin:0 0 14px}
+.ho-card p:last-child{margin-bottom:0}
+.ho-card .ho-big{font:400 clamp(20px,2.1vw,25px)/1.55 Newsreader,Georgia,serif;color:#f5f2eb}
+.ho-verse{direction:rtl;text-align:center;font:400 clamp(24px,2.8vw,34px)/1.9 Vazirmatn,Tahoma,sans-serif;color:#fff;margin:0 0 14px;padding:0;border:0}
+.ho-trans{font-style:italic;color:#c6bfb3!important}
+.ho-note{font-size:12px!important;color:#8d877d!important}
+.ho-card figure{margin:18px 0 0}
+.ho-card figure svg{width:100%;max-width:300px;display:block;margin:auto}
+.ho-card figcaption{font-size:12px;color:#8d877d;text-align:center;margin-top:6px}
+.ho-terms{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:18px 0 0;font-size:15px;line-height:1.5}
+.ho-terms dt{color:var(--orange);font-weight:600;letter-spacing:.06em}
+.ho-terms dd{margin:0;color:#d8d2c8}
+.lang-fa .ho-card h2,.lang-fa .ho-card h3,.lang-fa .ho-card p,.lang-fa .ho-card .ho-big,.lang-fa .ho-terms{font-family:Vazirmatn,sans-serif;letter-spacing:0;line-height:1.95}
+.lang-fa .ho-card h2,.lang-fa .ho-card h3{line-height:1.35}
+.lang-fa .ho-trans{font-style:normal}
+
+@media(max-width:900px){
+  .ho-hero{height:160svh}
+  .ho-step{align-items:flex-end;padding:90px 14px 12svh}
+  .ho-card{width:100%;background:rgba(3,3,3,.8);padding:24px 22px 22px}
+  .ho-step--title .ho-card{background:linear-gradient(transparent,rgba(1,1,1,.85) 30%);padding:40px 6px 10px}
+  .ho-card p{font-size:16px}
+  .ho-nav{bottom:10px;max-width:calc(100vw - 20px)}
+  .ho-nav a{padding:8px 10px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ho-hero{height:auto}.ho-hero-sticky{position:relative;min-height:92svh}
+  .ho-canvas,.ho-stage{display:none}
+  .ho-steps{margin-top:0}
+  .ho-step{min-height:auto;padding:36px 20px;justify-content:center}
+  .ho-js .ho-card{opacity:1;transform:none;transition:none}
+  .ho-cue{animation:none}
+}
