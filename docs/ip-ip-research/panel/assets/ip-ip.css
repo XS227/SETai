@@ -1,1 +1,29 @@
 .ipip{--ip-ink:#142238;--ip-accent:#087b80;--ip-line:#dbe2eb;color:var(--ip-ink);max-width:1300px;margin:auto}.ipip .page h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.06em}.ipip-tag{background:#e5f2f1;color:#07686c;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700}.ipip-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.ipip-metrics article,.ipip-card{background:#fff;border:1px solid var(--ip-line);border-radius:18px;padding:22px;min-width:0}.ipip-metrics small,.ipip-metrics span,.ipip-flow small{display:block;color:#526478;font-size:12px}.ipip-metrics strong{display:block;font-size:32px;letter-spacing:-.04em;margin:6px 0}.ipip-cols{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.ipip-card{margin:0 0 16px}.ipip-card h2{font-size:20px;letter-spacing:-.025em}.ipip-road{counter-reset:step;list-style:none;padding:0;margin:0}.ipip-road li{counter-increment:step;position:relative;padding:14px 0 14px 48px;border-top:1px solid var(--ip-line)}.ipip-road li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:14px;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e5f2f1;color:#07686c;font-weight:700}.ipip-road span{display:block;font-size:13px;color:#526478}.ipip-road em{font-style:normal;font-size:11px;border:1px solid var(--ip-line);border-radius:6px;padding:3px 6px;display:inline-block;margin-top:6px}.ipip-flow{display:flex;align-items:center;gap:9px;margin:18px 0}.ipip-flow div{flex:1;background:#f1f5f8;border:1px solid var(--ip-line);border-radius:12px;padding:15px 8px;text-align:center;font-weight:700}.ipip-check{padding-left:20px;line-height:1.9}.ipip-notice{padding:14px;background:#f9f3e7;border:1px solid #e7d7b9;border-radius:10px;color:#58451e}@media(max-width:850px){.ipip-cols{grid-template-columns:1fr}}@media(max-width:540px){.ipip-metrics{grid-template-columns:1fr}.ipip-flow{flex-direction:column;align-items:stretch}.ipip-flow>span{text-align:center;transform:rotate(90deg)}}
+/* Scoped to IP–IP, preserves all other admin pages and existing mobile menu JS. */
+body:has(.ipip){--rail:0px}
+body:has(.ipip) .rail{position:sticky;inset:0 0 auto 0;top:0;z-index:40;width:100%;max-height:100dvh;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 18px;border-right:0;border-bottom:1px solid var(--line);overflow:auto}
+body:has(.ipip) .menu{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--paper);cursor:pointer}
+body:has(.ipip) .navwrap{flex:1 0 100%;padding-top:10px}
+.js body:has(.ipip) .navwrap{display:none}
+.js body:has(.ipip) .rail.open .navwrap{display:flex;max-height:75dvh;overflow:auto}
+body:has(.ipip) main{margin-left:0;max-width:1400px;margin-inline:auto;padding:24px clamp(16px,3vw,40px) 60px}
+.ipip .page p:not(.eyebrow){color:var(--muted,#c4c8ce)}
+.ipip .ipip-card,.ipip .ipip-metrics article{color:#142238;color-scheme:light}
+.ipip .ipip-card h2,.ipip .ipip-card h3{color:#142238}
+.ipip .ipip-card h2::before{display:none}
+.ipip .ipip-card h2{margin-bottom:16px}
+.ipip .ipip-card p{color:#42556a}
+.ipip .ipip-card .ipip-notice{color:#58451e}
+.ipip-dirhead{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.ipip-bankgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.ipip-bank{display:flex;align-items:start;gap:12px;border:1px solid #dbe2eb;background:#f5f7fa;border-radius:12px;padding:14px;min-width:0}
+.ipip-bankmark{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:9px;background:#e5f2f1;color:#07686c;font-weight:700}
+.ipip-bank>div:nth-child(2){flex:1;min-width:0}
+.ipip-bank h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}
+.ipip-bank p{font-size:12px;margin:4px 0}
+.ipip-bank p[lang=fa]{text-align:left;font-size:15px}
+.ipip-state{font-size:11px;font-weight:600;color:#526478;white-space:nowrap}
+.ipip-sources{font-size:12px;line-height:1.6}
+.ipip-sources a{color:#07686c;text-decoration:underline}
+@media(max-width:900px){.ipip-bankgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.ipip-bank{flex-wrap:wrap}.ipip-state{margin-left:44px}.ipip-dirhead{flex-wrap:wrap}}
