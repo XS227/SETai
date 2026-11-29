@@ -2,11 +2,18 @@
 declare(strict_types=1);
 defined('SP') || exit;
 require_once __DIR__ . '/../_lib/ipip_research.php';
-$checks = ipip_research_checks();
-$passed = count(array_filter($checks));
-$fixtureHtml = '<section class="ipip-card"><h2>Local fixture checks</h2><p>In-memory synthetic IRR test · no bank connection · ' . $passed . '/' . count($checks) . ' passed on this render.</p><ul class="ipip-check">';
-foreach ($checks as $label => $ok) $fixtureHtml .= '<li>' . ($ok ? 'PASS — ' : 'FAIL — ') . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</li>';
-$fixtureHtml .= '</ul><p>Deterministic software checks, not settlement evidence or an external sandbox test.</p></section>';
+$profiles = ipip_local_profiles();
+$passed = 0; $totalChecks = 0;
+$fixtureHtml = '<section class="ipip-card"><h2>Local test configuration</h2><p>Two independent fixed fictional datasets. No external provider access, no cross-border tests and no persistent balances.</p><div class="ipip-bankgrid">';
+foreach ($profiles as $currency => $profile) {
+    $report = ipip_fixture_report($profile);
+    $checks = $report['checks'];
+    $n = count(array_filter($checks)); $passed += $n; $totalChecks += count($checks);
+    $fixtureHtml .= '<article class="ipip-bank"><div><h3>' . htmlspecialchars($profile['label'], ENT_QUOTES, 'UTF-8') . '</h3><p>' . $n . '/' . count($checks) . ' checks passed on this render</p><p>Fictional A: ' . $report['opening'][0] . ' → ' . $report['closing'][0] . ' · Fictional B: ' . $report['opening'][1] . ' → ' . $report['closing'][1] . '</p><ul class="ipip-check">';
+    foreach ($checks as $label => $ok) $fixtureHtml .= '<li>' . ($ok ? 'PASS — ' : 'FAIL — ') . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</li>';
+    $fixtureHtml .= '</ul></div></article>';
+}
+$fixtureHtml .= '</div><p>Software fixture results only, not settlement evidence or external sandbox results. NOK fixture checks do not complete phase 02 or authorize any external access.</p></section>';
 $out = <<<'HTML'
 <div class="ipip">
 <header class="page"><div><p class="eyebrow">SETAEI / 227 · NEW PROJECT</p><h1>IP–IP.</h1><p>Banking research workspace · 30.11.2026</p></div><span class="ipip-tag">PHASE 01 / LOCAL</span></header>
@@ -39,5 +46,5 @@ __IPIP_FIXTURE_HTML__
 <article class="ipip-bank ipip-foreign"><div class="ipip-bankmark">11</div><div><h3>Bank Saderat PLC · United Kingdom</h3><p>Restricted activity</p><p>2025 annual report; UK sanctions guidance</p></div><span class="ipip-state">External access locked</span></article></div><p class="ipip-sources">Regulatory references: <a href="https://www.mellatbank.com/en/announcements.php?id=11" target="_blank" rel="noopener noreferrer">Türkiye licence notice</a> · <a href="https://eur-lex.europa.eu/eli/dec/2025/1978/oj/eng" target="_blank" rel="noopener noreferrer">EU restrictive measures</a> · <a href="https://www.gov.uk/government/publications/hmt-licensing-guidance-presumption-of-denial-of-licence-applications-for-designated-iranian-banks" target="_blank" rel="noopener noreferrer">UK OFSI</a> · <a href="https://deksa.no/nyhet/endringer-i-forskrift-om-sanksjoner-og-tiltak-mot-iran/" target="_blank" rel="noopener noreferrer">Norway DEKSA</a> · <a href="https://www.wam.ae/en/article/c2e403d-central-bank-imposes-strict-sanctions-branches" target="_blank" rel="noopener noreferrer">UAE enforcement notice</a> · <a href="https://live.euronext.com/en/financial-news/german-regulator-revokes-license-bank-saderat-iran-hamburg" target="_blank" rel="noopener noreferrer">BaFin decision reporting</a>. No API endpoints, credentials, correspondent routes or external network calls are configured.</p></section>
 </div>
 HTML;
-$out = str_replace(['__IPIP_CHECK_COUNT__','__IPIP_FIXTURE_HTML__'], [(string)$passed . '/' . count($checks),$fixtureHtml],$out);
+$out = str_replace(['__IPIP_CHECK_COUNT__','__IPIP_FIXTURE_HTML__'], [(string)$passed . '/' . $totalChecks,$fixtureHtml],$out);
 return ['IP–IP', $out, ['css' => ['assets/ip-ip.css']]];
