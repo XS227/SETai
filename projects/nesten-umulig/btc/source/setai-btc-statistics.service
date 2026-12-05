@@ -1,0 +1,33 @@
+[Unit]
+Description=SETAEI BTC public-reference random statistics
+After=local-fs.target
+[Service]
+Type=simple
+User=setaei
+Group=setaei
+WorkingDirectory=/opt/setai-btc-statistics
+ExecStart=/usr/bin/flock -n /var/lib/setai-btc-statistics/worker.lock /usr/bin/node /opt/setai-btc-statistics/worker.cjs
+Environment=BTC_STATS_FILE=/var/lib/setai-btc-statistics/live.json
+StateDirectory=setai-btc-statistics
+StateDirectoryMode=0755
+UMask=0022
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+CPUQuota=12%
+MemoryMax=96M
+TasksMax=16
+Nice=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/setai-btc-statistics
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+[Install]
+WantedBy=multi-user.target

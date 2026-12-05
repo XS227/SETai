@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0d10">
+<title>BTC · Tilfeldighet målt | SETAEI</title><meta name="description" content="En løpende statistisk test av tilfeldige 160-bits verdier mot en offentlig Bitcoin-referanse. Bekreftede målinger, bitlikhet og fordeling.">
+<link rel="canonical" href="https://setai.no/projects/nesten-umulig/btc/"><link rel="icon" href="/assets/brand/setaei-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2"><script src="app.js?v=1" defer></script></head><body>
+<header><a class="brand" href="/">SETAEI<span>RESEARCH / 002</span></a><a href="../">Ethereum-historikk ↗</a></header>
+<main><section class="intro"><p class="eyebrow"><span class="star">✳</span> NESTEN UMULIG / BTC</p><h1>Tilfeldighet.<br><em>Målt.</em></h1>
+<p class="lede">Én offentlig Bitcoin-referanse.<br>Nye, tilfeldige 160-bits verdier. Ett forsøk av gangen.</p>
+<div class="reference"><small>OFFENTLIG REFERANSE / P2WPKH</small><code>bc1q0ymzksy046tv4z88ts5nmu7s574umnwmdev3rt</code></div></section>
+<section class="observatory" aria-labelledby="counter-heading"><div class="section-top"><h2 id="counter-heading">Forsøket pågår.</h2><span id="status" class="badge">AVVENTER MÅLING</span></div>
+<div class="counter"><small>BEKREFTEDE TILFELDIGE PRØVER</small><strong id="samples">—</strong><p id="checkpoint">Henter siste lagrede måling …</p></div>
+<div class="metrics"><article><small>MÅLT HASTIGHET</small><strong id="rate">—</strong><span>prøver / sekund</span></article><article><small>FULLT HASH-TREFF</small><strong id="hits">—</strong><span>160 av 160 like biter</span></article><article><small>BESTE BITLIKHET</small><strong id="best">—</strong><span>like biter av 160</span></article><article><small>GJENNOMSNITT</small><strong id="mean">—</strong><span>tilfeldig forventning: 80</span></article></div>
+</section>
+<section class="distribution"><div class="section-top"><div><p class="eyebrow">01 / FORDELINGEN</p><h2>Hvordan ser flaks ut?</h2></div><div class="legend"><span>● Målt</span><span>— Forventet</span></div></div>
+<svg id="histogram" viewBox="0 0 900 260" role="img" aria-label="Fordeling av antall like biter, målt mot binomialfordeling med 160 biter og 50 prosent sannsynlighet"></svg>
+<p class="caption">Antall like biter i hver prøve. Oransje viser observasjonene; den lyse linjen viser Binomial(160, ½).</p></section>
+<section class="details"><article><p class="eyebrow">02 / SANNSYNLIGHET</p><h2>Skalaen bak telleren.</h2><p>Ett fullt treff i denne modellen har sannsynlighet <strong>2⁻¹⁶⁰</strong> per prøve.</p><p>Modellert sjanse for minst ett treff over alle bekreftede prøver:</p><strong class="probability" id="chance">—</strong><p class="caption">1 − (1 − 2⁻¹⁶⁰)ⁿ. Manglende treff beviser ikke at et treff er umulig.</p></article>
+<article><p class="eyebrow">03 / HVA VI MÅLER</p><h2>En offentlig referanse.</h2><p>Bitcoin-adressens kontrollsum valideres, og det offentlige 160-bits hashfeltet dekodes. Operativsystemets kryptografiske tilfeldighetskilde lager nye 20-byte prøver som sammenlignes bit for bit.</p><p>Dette er en statistisk modell: prøvene utledes ikke fra nøkler. Et hash-treff gir ingen signeringsnøkkel eller tilgang til walleten. Høy bitlikhet er ikke fremdrift mot en nøkkel.</p><p class="caption">Kun summer og histogram lagres. Telleren viser lagrede målinger og estimerer ingen ekstra prøver mellom oppdateringer.</p>
+<a class="textlink" href="https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki">Adresseformat: BIP 173 ↗</a> · <a class="textlink" href="data/live.json">Måledata ↗</a></article></section>
+<section class="archive"><div><p class="eyebrow">ARKIV / ETHEREUM</p><h2>21 603 524 715 forsøk.</h2><p>Den tidligere motoren er stoppet. Målingene beholdes som et eget datasett og legges ikke til BTC-telleren.</p></div><a href="../">Åpne historikken ↗</a></section></main>
+<footer><span>© <span id="year">2026</span> SETAEI</span><a href="source/README.md">Metode og drift ↗</a></footer></body></html>

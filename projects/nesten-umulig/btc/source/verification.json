@@ -1,0 +1,29 @@
+{
+  "verifiedUtc": "2026-12-05T19:46:17.747908+00:00",
+  "publicUrl": "https://setai.no/projects/nesten-umulig/btc/",
+  "checkpoint": {
+    "samples": 39677952,
+    "state": "running",
+    "exactMatches": 0,
+    "meanMatchedBits": 80.0020327914102,
+    "bestMatchedBits": 115,
+    "checkpointUtc": "2026-12-05T19:46:12.911Z"
+  },
+  "passed": [
+    "BIP173 official vector and supplied reference checksum",
+    "mixed-case and checksum mutation rejection",
+    "exact, complement and one-bit-difference histogram cases",
+    "invalid checkpoint rejection",
+    "real CSPRNG worker sampling and histogram totals",
+    "SIGTERM checkpoint then resumed monotonic counts",
+    "corrupt checkpoint fails without overwrite",
+    "public HTTP asset and aggregate checks",
+    "mobile 320px and 390px plus desktop 1440px: no overflow or JS errors",
+    "UI removes live status on fetch failure and stale checkpoint"
+  ],
+  "ethereum": {
+    "service": "inactive and disabled",
+    "finalSamples": "21603524715",
+    "exactMatches": 0
+  }
+}
