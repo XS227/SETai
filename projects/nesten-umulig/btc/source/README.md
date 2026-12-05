@@ -29,6 +29,13 @@ Only checkpointed samples are counted after a crash. Up to five seconds
 of uncheckpointed observations can be discarded. Samples are never estimated
 between checkpoints. SIGTERM saves a paused checkpoint.
 The UI marks observations older than 25 seconds as last saved, not live.
+The animated counter interpolates only between confirmed counts, never above
+the latest checkpoint. Reduced-motion mode shows confirmed counts immediately.
+Percentages describe average/best matching hash bits and modelled hit chance.
+The three analogue instruments show measured speed, converted per-minute pace
+and best observed bit similarity. The timeline toggles between saved sample
+counts and measured differences per second. The probability calculator is a
+separate thought experiment and cannot change worker settings.
 A fetch failure preserves the last counts and removes live status.
 The process has no network access, 12% of one CPU maximum, 96 MiB RAM,
 low scheduler priority and an exclusive flock to prevent multiple writers.

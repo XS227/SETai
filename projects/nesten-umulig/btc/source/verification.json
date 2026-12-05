@@ -25,5 +25,25 @@
     "service": "inactive and disabled",
     "finalSamples": "21603524715",
     "exactMatches": 0
+  },
+  "dashboardVerifiedUtc": "2026-12-05T19:58:46.806131+00:00",
+  "dashboardPassed": [
+    "320, 390, 768 and 1440 pixel layouts: no horizontal overflow or JavaScript errors",
+    "three original-style analogue dials and percentage cards",
+    "count/speed history toggle renders measured series",
+    "animated count never exceeds last confirmed checkpoint",
+    "fetch failure freezes at confirmed count and removes live status",
+    "paused/stale observations remove measured-speed display",
+    "reduced-motion mode skips count animation",
+    "8-bit one-trial probability matches 1/256",
+    "production HTTPS asset and data checks"
+  ],
+  "dashboardCheckpoint": {
+    "samples": 337334272,
+    "state": "running",
+    "exactMatches": 0,
+    "meanMatchedBits": 79.999995829063,
+    "bestMatchedBits": 117,
+    "checkpointUtc": "2026-12-05T19:58:43.697Z"
   }
 }
