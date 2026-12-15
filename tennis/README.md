@@ -1,13 +1,16 @@
-# Lahijan table tennis landing pages
+# Lahijan academy and proposed webshop
 
-Approved destination: https://setai.no/tennis/ and https://setai.no/tennis/v2/.
+Published 2026-12-15:
+- https://setai.no/tennis/ — original green scroll-driven table tennis landing page.
+- https://setai.no/tennis/v2/ — sports editorial landing page with proposed academy webshop.
+- https://setai.no/tennis/v2/#shop — product catalog.
 
-Both pages are self-contained HTML/CSS/JavaScript with no build step or external runtime dependencies. Both include the exact Balad and Google Maps directions supplied by the owner. Telephone and address come from the supplied academy listing.
+Owner approved /tennis/ and /tennis/v2/, and explicitly approved a proposed assortment with prices on request. Existing agency homepage and /v2/ are outside this scope.
 
-V1: green table tennis scroll story. V2: original dark sports editorial design with orange accents and closer camera motion. The MotionSites catalog was consulted; its prompt and Studio project creation were unavailable without an active Studio plan. V2 does not contain licensed MotionSites source.
+V2 includes six illustrated proposed products: beginner racket, training balls, racket case, training shirt, indoor shoes, and a starter bundle. These are suggestions, not confirmed brands, stock or offers. No invented prices. Category filters, a local-storage inquiry basket, quantity controls, removal, request text generation/copy, shop sharing and the supplied academy telephone are included. No payment, stock reservation, order submission, referral tracking, commissions or automatic messages are implemented.
 
-Validation: JavaScript syntax checked; both supplied map URLs verified; desktop browser checked for V2 opening, navigation and visible directions buttons. Pause motion and reduced motion are supported. Mobile-specific browser QA has not been completed.
+Both pages retain the exact supplied Balad and Google Maps directions. Address and telephone are from the supplied listing. MotionSites catalog was consulted earlier, but prompt/project creation required an active Studio plan. Pages contain original code and artwork, not licensed MotionSites source.
 
-Production deployment is pending. The connected Desktop Commander device 1431514 is the former origin at 5.249.255.116. Both pages were installed at /var/www/setai/tennis/ there, their SHA-256 hashes were verified, and local HTTPS returns 200. The existing homepage checksum was preserved. Public DNS for setai.no resolves to 5.249.252.88, which still returns HTTP 404 for /tennis/. SSH authentication from the connected device was rejected. Connect the current production server before final publication. No website deployment workflow was found in the repository. Deploy only the tennis directory into the verified production document root; preserve the agency homepage and existing /v2/.
+Verified: JavaScript syntax; browser flow for adding products, changing quantities, preparing quote text, persistence after reload and category filtering. Public HTTPS returned 200 for both pages; correct production webshop and directions links were verified. Mobile layouts are implemented but have not had device-specific browser QA.
 
-Private review versions are available at https://lahijan-table-tennis-motion.nasrinx.chatgpt.site/ and https://lahijan-table-tennis-motion.nasrinx.chatgpt.site/v2/ (ChatGPT sign-in required).
+Deployment: production server vps-5359843, 5.249.252.88, Nginx root /var/www/setai. Published new tennis directory atomically from commit 99d3ff5a1606b3616747da6f77fd3a40a3a34ffe after SHA-256 verification. Homepage checksum remained e601214649e61ea231ea12bc18e32020eb34cbb7e40b16a1f2bdc41ce4937dda. No Nginx configuration changes or service restarts were needed.
