@@ -8,4 +8,6 @@ V1: green table tennis scroll story. V2: original dark sports editorial design w
 
 Validation: JavaScript syntax checked; both supplied map URLs verified; desktop browser checked for V2 opening, navigation and visible directions buttons. Pause motion and reduced motion are supported. Mobile-specific browser QA has not been completed.
 
-Production deployment is pending: Desktop Commander reports all configured servers offline. The repository has no discovered website deployment workflow. Deploy only the tennis directory into the configured document root for setai.no; preserve the agency homepage and existing /v2/.
+Production deployment is pending. The connected Desktop Commander device 1431514 is the former origin at 5.249.255.116. Both pages were installed at /var/www/setai/tennis/ there, their SHA-256 hashes were verified, and local HTTPS returns 200. The existing homepage checksum was preserved. Public DNS for setai.no resolves to 5.249.252.88, which still returns HTTP 404 for /tennis/. SSH authentication from the connected device was rejected. Connect the current production server before final publication. No website deployment workflow was found in the repository. Deploy only the tennis directory into the verified production document root; preserve the agency homepage and existing /v2/.
+
+Private review versions are available at https://lahijan-table-tennis-motion.nasrinx.chatgpt.site/ and https://lahijan-table-tennis-motion.nasrinx.chatgpt.site/v2/ (ChatGPT sign-in required).
